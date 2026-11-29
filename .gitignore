@@ -1,5 +1,9 @@
+# Python
 __pycache__/
 *.pyc
+
+# Virtual environments
+.venv/
 venv/
 .venv/
 .env
@@ -19,3 +23,20 @@ reports/
 kubeconfig
 *.kubeconfig
 k8s/secret.yaml
+
+# Secrets and local config
+.env
+
+# Editor
+.vscode/
+
+# Logs
+*.log
+
+# Test and coverage output
+.coverage
+.pytest_cache/
+htmlcov/
+
+# Local database
+*.db

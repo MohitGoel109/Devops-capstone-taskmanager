@@ -58,6 +58,17 @@ pipeline {
             }
         }
 
+        stage('Secrets Check') {
+            steps {
+                withCredentials([string(credentialsId: 'demo-api-token', variable: 'DEMO_TOKEN')]) {
+                    sh '''
+                        test -n "$DEMO_TOKEN" && echo "Credential loaded from Jenkins store (value is masked in logs)"
+                        echo "Token is: $DEMO_TOKEN"
+                    '''
+                }
+            }
+        }
+
         stage('Package') {
             steps {
                 sh '''

@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: taskmanager
-          image: taskmanager:23
+          image: taskmanager:25
           imagePullPolicy: IfNotPresent
           env:
             - name: DEPLOY_COLOR

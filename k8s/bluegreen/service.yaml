@@ -9,7 +9,7 @@ spec:
   type: NodePort
   selector:
     app: taskmanager-bg
-    version: green  # <- switch live color here (blue | green)
+    version: blue   # <- switch live color here (blue | green)
   ports:
     - name: http
       port: 80

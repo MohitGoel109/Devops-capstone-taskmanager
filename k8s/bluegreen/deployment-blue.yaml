@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: taskmanager-blue
+  namespace: taskmanager
+  labels:
+    app: taskmanager-bg
+    version: blue
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: taskmanager-bg
+      version: blue
+  template:
+    metadata:
+      labels:
+        app: taskmanager-bg
+        version: blue
+    spec:
+      containers:
+        - name: taskmanager
+          image: taskmanager:v2
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: DEPLOY_COLOR
+              value: blue
+          envFrom:
+            - configMapRef:
+                name: taskmanager-config
+            - secretRef:
+                name: taskmanager-secret
+          ports:
+            - name: http
+              containerPort: 5000
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 2

@@ -77,6 +77,27 @@ pipeline {
             }
         }
 
+        stage('Update GitOps manifest') {
+            when {
+                expression { !sh(script: 'git log -1 --pretty=%B', returnStdout: true).contains('[ci-bump]') }
+            }
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'github-token', usernameVariable: 'GIT_USER', passwordVariable: 'GIT_TOKEN')]) {
+                    sh '''
+                        set -e
+                        LIVE=$(grep -E '^ +version:' k8s/bluegreen/service.yaml | awk '{print $2}')
+                        if [ "$LIVE" = "blue" ]; then IDLE=green; else IDLE=blue; fi
+                        echo "Live=$LIVE Idle=$IDLE -> taskmanager:$BUILD_NUMBER"
+                        sed -i "s|image: taskmanager:.*|image: taskmanager:$BUILD_NUMBER|" k8s/bluegreen/deployment-$IDLE.yaml
+                        git config user.email "jenkins@local"
+                        git config user.name "Jenkins CI"
+                        git add k8s/bluegreen/deployment-$IDLE.yaml
+                        git commit -m "chore: ci bump idle $IDLE to taskmanager:$BUILD_NUMBER [ci-bump]"
+                        git push "https://${GIT_USER}:${GIT_TOKEN}@github.com/MohitGoel109/Devops-capstone-taskmanager.git" HEAD:develop
+                    '''
+                }
+            }
+        }
         stage('Archive artifacts') {
             steps {
                 archiveArtifacts artifacts: 'reports/**', allowEmptyArchive: true

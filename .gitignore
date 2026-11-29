@@ -5,6 +5,24 @@ __pycache__/
 # Virtual environments
 .venv/
 venv/
+.venv/
+.env
+.env.*
+!.env.example
+.vscode/
+*.log
+instance/
+*.db
+.coverage
+reports/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+kubeconfig
+*.kubeconfig
+k8s/secret.yaml
 
 # Secrets and local config
 .env

@@ -1,8 +1,8 @@
-# Task Manager: End-to-End DevOps Pipeline
+# Task Manager: End-to-End DevOps Pipeline.
 
 End-to-end DevOps pipeline for deploying a cloud-native Task Manager application ("Ronin Task Board"). A Flask app is containerised with Docker, built and tested by Jenkins, deployed to Kubernetes, provisioned with Terraform and Ansible, and monitored with Prometheus and Grafana.
 
-## Features
+## Features.
 
 - User registration, login and logout (hashed passwords)
 - Create, edit, complete and delete tasks ("missions")
